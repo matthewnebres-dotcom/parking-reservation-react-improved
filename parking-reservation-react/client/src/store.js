@@ -1,0 +1,1 @@
+import {create} from 'zustand';export const useAuth=create((set)=>({user:null,ready:false,setUser:(user)=>set({user,ready:true}),clear:()=>set({user:null,ready:true})}));
