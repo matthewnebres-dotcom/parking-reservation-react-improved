@@ -18,10 +18,16 @@ const sessionStore=new MySQLStore({
 });
 app.use(cors({origin:process.env.CLIENT_ORIGIN||'http://localhost:5173',credentials:true}));
 app.use(express.json());
+app.set('trust proxy', 1);
 app.use(session({
   key:'parking.sid', secret:process.env.SESSION_SECRET||'development-only-change-me',
   store:sessionStore, resave:false, saveUninitialized:false,
-  cookie:{httpOnly:true,sameSite:'lax',secure:false,maxAge:8*60*60*1000}
+  cookie: {
+  httpOnly: true,
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  secure: process.env.NODE_ENV === 'production',
+  maxAge: 8 * 60 * 60 * 1000
+}
 }));
 const asyncRoute=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const cleanUser=u=>({user_id:u.user_id,full_name:u.full_name,email:u.email,contact_no:u.contact_no,username:u.username,role:u.role});
