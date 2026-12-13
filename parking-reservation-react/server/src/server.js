@@ -140,5 +140,12 @@ app.patch('/api/admin/users/:id',requireAdmin,asyncRoute(async(req,res)=>{
 }));
 
 app.use((err,req,res,next)=>{console.error(err);res.status(err.status||500).json({message:err.status?err.message:'Server error. Check API terminal and database connection.'});});
-const port=Number(process.env.PORT||4000);
-app.listen(port,()=>console.log(`Parking API running at http://localhost:${port}`));
+const port = Number(process.env.PORT || 4000);
+
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(port, () => {
+    console.log(`Parking API running at http://localhost:${port}`);
+  });
+}
+
+export default app;
