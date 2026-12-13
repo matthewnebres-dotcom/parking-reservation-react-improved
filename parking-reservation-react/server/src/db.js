@@ -13,3 +13,6 @@ const pool = mysql.createPool({
   dateStrings: true
 });
 export default pool;
+ssl: {
+  rejectUnauthorized: false
+}
